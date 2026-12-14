@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휴캉스픽 — 릴스 속 숙소, 정답 확인</title>
+<meta name="description" content="릴스 속 두 숙소, 실제로 더 싼 곳은? 숙소 이름과 예약 링크 모음.">
+<link rel="icon" href="favicon.png">
+<!-- 인스타(@pick_nstory) 전용 페이지 (2026-12-14 분리). 유튜브용은 상위 폴더 index.html — 서로 섞지 않는다.
+     원칙: 가격 숫자는 이 페이지에 쓰지 않는다(클릭해서 쿠팡에서 확인하게). 새 편은 EPISODES 맨 위에 추가. -->
+<style>
+  :root { --navy:#0a2040; --teal:#06607f; --yel:#ffd600; --ink:#111; --muted:#5b6475; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+         background:linear-gradient(180deg,var(--navy),var(--teal)); color:var(--ink); min-height:100vh; }
+  .wrap { max-width:480px; margin:0 auto; padding:24px 16px 48px; }
+  header { text-align:center; color:#fff; }
+  header img { width:84px; height:84px; border-radius:50%; border:3px solid var(--yel); }
+  h1 { margin:8px 0 4px; font-size:26px; letter-spacing:-0.5px; }
+  .tag { display:inline-block; background:var(--yel); color:#000; font-weight:800; padding:6px 12px; border-radius:8px; font-size:15px; }
+  .ad { margin:14px 0 6px; background:rgba(0,0,0,.35); color:#fff; font-size:12.5px; line-height:1.5; padding:9px 12px; border-radius:10px; }
+  .ad b { color:var(--yel); }
+  .ep { background:rgba(255,255,255,.08); border-radius:16px; padding:14px 12px 4px; margin-top:18px; }
+  .ep.pick { background:rgba(255,214,0,.16); border:2px solid var(--yel); }
+  .pickhead { display:inline-block; background:var(--yel); color:#000; font-weight:900; font-size:13px; padding:3px 9px; border-radius:6px; margin-bottom:8px; }
+  .ep h2 { color:#fff; font-size:19px; margin:0 0 4px; line-height:1.35; }
+  .ep .basis { color:#cfe3ee; font-size:12.5px; margin:0 0 12px; }
+  a.card { display:block; text-decoration:none; color:var(--ink); background:#fff; border-radius:14px; overflow:hidden;
+           margin-bottom:12px; box-shadow:0 2px 10px rgba(0,0,0,.22); }
+  a.card:active { transform:scale(.98); }
+  a.card.ans { outline:3px solid var(--yel); }
+  .ph { position:relative; aspect-ratio:16/9; background:#cfe3ee; }
+  .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .lab { position:absolute; left:10px; top:10px; background:rgba(10,32,64,.88); color:#fff; font-weight:900; font-size:15px;
+         padding:4px 10px; border-radius:8px; }
+  .ans .lab { background:var(--yel); color:#000; }
+  .q { position:absolute; right:10px; bottom:10px; background:rgba(10,32,64,.86); color:var(--yel); font-weight:900;
+       font-size:15px; padding:4px 10px; border-radius:8px; }
+  .row { padding:10px 14px 12px; }
+  .name { font-weight:800; font-size:16px; }
+  .why { color:var(--muted); font-size:13px; margin-top:3px; line-height:1.45; }
+  .go { display:block; margin-top:10px; text-align:center; font-weight:900; font-size:15px; color:#fff; background:#ef4444;
+        border-radius:10px; padding:10px 0; }
+  .more { color:#fff; text-align:center; font-weight:800; font-size:15px; margin:26px 0 0; opacity:.9; }
+  footer { color:#cfe3ee; font-size:12px; line-height:1.6; margin-top:24px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="휴캉스픽 로고">
+    <h1>휴캉스픽</h1>
+    <span class="tag">광고 가격 말고, 실제로 내는 돈</span>
+  </header>
+  <div class="ad"><b>[광고]</b> 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  <main id="list"></main>
+  <footer>
+    가격은 날짜·요일·객실·회원 할인에 따라 매일 달라져요.<br>
+    예약 전 쿠팡에서 가실 날짜의 가격과 필수 현장 요금(온수비 등)을 꼭 확인하세요.<br>
+    사진은 각 숙소의 공식 사진입니다.<br>
+    © 휴캉스픽 · Instagram @pick_nstory
+  </footer>
+</div>
+<script>
+// 새 편은 맨 위에. 가격 숫자는 넣지 않는다. ans:true = 영상 속 정답.
+const EPISODES = [
+  { id: "3", title: "3편 · 가평 풀빌라, 아이 둘 데려가면 얼마 더 낼까?", basis: "릴스 속 두 숙소 · 커플 vs 4인 가족 비교",
+    items: [
+      { lab: "B", ans: true, name: "더클리프 풀빌라", why: "처음부터 6인 기준 복층 · 4명이 가도 추가 요금 없음", url: "https://link.coupang.com/a/itOTmnp7XE", img: "img/cliff.jpg" },
+      { lab: "A", name: "감성216 스파 풀빌라", why: "스파 즐기는 연인이라면 · 아이는 1명당 추가 요금", url: "https://link.coupang.com/a/itOS7xsboy", img: "img/gam.jpg" },
+    ] },
+  { id: "2", title: "2편 · 가평 가성비 풀빌라, 수영장까지 쓰면 어디가 쌀까?", basis: "릴스 속 두 숙소 · 수영장 객실 + 필수 온수비 비교",
+    items: [
+      { lab: "B", ans: true, name: "프랜치캣 풀빌라", why: "미온수 수영장 객실(105호) · 작은 강아지 동반 가능 · 예약 땐 「수영장」 들어간 방인지 확인", url: "https://link.coupang.com/a/itGoXB9SHQ", img: "img/french.jpg" },
+      { lab: "A", name: "똥강아지 키즈 풀빌라", why: "아이랑 간다면 · 개별 수영장 객실(아기고래)", url: "https://link.coupang.com/a/itGpcGKCaW", img: "img/ddong2.jpg" },
+    ] },
+  { id: "1", title: "1편 · 가평 온수 풀빌라, 실제로 더 싼 곳은?", basis: "릴스 속 두 숙소 · 숙박비 + 겨울 온수비 비교",
+    items: [
+      { lab: "B", ans: true, name: "호명나루165", why: "통창 너머 산뷰 유리 수영장 · 겨울 미온수 무료", url: "https://link.coupang.com/a/irbzdSg6i4", img: "img/homyeong.jpg" },
+      { lab: "A", name: "가평 릴리브풀빌라", why: "복층 객실 안 개인 수영장 · 겨울엔 미온수 요금 따로", url: "https://link.coupang.com/a/irbCoX8xWu", img: "img/relieve.jpg" },
+    ] },
+];
+const list = document.getElementById("list");
+// ?ep=3 또는 #ep3 → 그 편을 맨 위에 강조
+const want = (new URLSearchParams(location.search).get("ep") || location.hash.replace(/^#ep/i, "")).trim().toUpperCase();
+const pick = want ? EPISODES.find(ep => ep.id.toUpperCase() === want) : null;
+const order = pick ? [pick, ...EPISODES.filter(ep => ep !== pick)] : EPISODES;
+for (const ep of order) {
+  const sec = document.createElement("section"); sec.className = "ep" + (ep === pick ? " pick" : ""); sec.id = "ep" + ep.id;
+  sec.innerHTML = (ep === pick ? `<span class="pickhead">📍 방금 본 릴스 속 숙소</span>` : "") +
+    `<h2>${ep.title}</h2><p class="basis">${ep.basis}</p>`;
+  for (const it of ep.items) {
+    const a = document.createElement("a");
+    a.className = "card" + (it.ans ? " ans" : ""); a.href = it.url; a.target = "_blank"; a.rel = "sponsored noopener";
+    a.innerHTML = `<div class="ph"><img src="${it.img}" alt="${it.name} 공식 사진" loading="lazy">
+        <div class="lab">${it.lab}${it.ans ? " · ✅ 영상 속 정답" : ""}</div><div class="q">실제 가격은?</div></div>
+      <div class="row"><div class="name">${it.name}</div><div class="why">${it.why}</div>
+        <span class="go">쿠팡에서 오늘 가격 확인하기 →</span></div>`;
+    sec.appendChild(a);
+  }
+  list.appendChild(sec);
+  if (ep === pick && order.length > 1) {
+    const m = document.createElement("p"); m.className = "more"; m.textContent = "다른 편 숙소도 보기 ↓";
+    list.appendChild(m);
+  }
+}
+</script>
+</body>
+</html>
