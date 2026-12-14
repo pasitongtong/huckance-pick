@@ -62,7 +62,7 @@
   </footer>
 </div>
 <script>
-// 새 편은 맨 위에. 가격 숫자는 넣지 않는다. ans:true = 영상 속 정답.
+// 새 편은 맨 위에. 가격 숫자는 넣지 않는다. ans:true = 영상 속 정답(퀄리티 비교편은 win:"퀄리티 승자").
 const EPISODES = [
   { id: "3", title: "3편 · 가평 풀빌라, 아이 둘 데려가면 얼마 더 낼까?", basis: "릴스 속 두 숙소 · 커플 vs 4인 가족 비교",
     items: [
@@ -74,10 +74,10 @@ const EPISODES = [
       { lab: "B", ans: true, name: "프랜치캣 풀빌라", why: "미온수 수영장 객실(105호) · 작은 강아지 동반 가능 · 예약 땐 「수영장」 들어간 방인지 확인", url: "https://link.coupang.com/a/itGoXB9SHQ", img: "img/french.jpg" },
       { lab: "A", name: "똥강아지 키즈 풀빌라", why: "아이랑 간다면 · 개별 수영장 객실(아기고래)", url: "https://link.coupang.com/a/itGpcGKCaW", img: "img/ddong2.jpg" },
     ] },
-  { id: "1", title: "1편 · 가평 온수 풀빌라, 실제로 더 싼 곳은?", basis: "릴스 속 두 숙소 · 숙박비 + 겨울 온수비 비교",
+  { id: "1", win: "퀄리티 승자", title: "1편 · 가평 온수 풀빌라, 퀄리티로 붙이면 승자는?", basis: "릴스 속 두 숙소 · 수영장·미온수·부대시설·상품평 비교",
     items: [
-      { lab: "B", ans: true, name: "호명나루165", why: "통창 너머 산뷰 유리 수영장 · 겨울 미온수 무료", url: "https://link.coupang.com/a/irbzdSg6i4", img: "img/homyeong.jpg" },
-      { lab: "A", name: "가평 릴리브풀빌라", why: "복층 객실 안 개인 수영장 · 겨울엔 미온수 요금 따로", url: "https://link.coupang.com/a/irbCoX8xWu", img: "img/relieve.jpg" },
+      { lab: "B", ans: true, name: "호명나루165", why: "산 전망 통창 유리 수영장 · 겨울 미온수 무료 · 객실마다 노래방 + 조식 · 상품평 서비스 만족도 「최고」", url: "https://link.coupang.com/a/irbzdSg6i4", img: "img/homyeong.jpg" },
+      { lab: "A", name: "가평 릴리브풀빌라", why: "복층 구조 객실 안 길이 6m 개인 수영장 · 개별 바비큐", url: "https://link.coupang.com/a/irbCoX8xWu", img: "img/relieve.jpg" },
     ] },
 ];
 const list = document.getElementById("list");
@@ -93,7 +93,7 @@ for (const ep of order) {
     const a = document.createElement("a");
     a.className = "card" + (it.ans ? " ans" : ""); a.href = it.url; a.target = "_blank"; a.rel = "sponsored noopener";
     a.innerHTML = `<div class="ph"><img src="${it.img}" alt="${it.name} 공식 사진" loading="lazy">
-        <div class="lab">${it.lab}${it.ans ? " · ✅ 영상 속 정답" : ""}</div><div class="q">실제 가격은?</div></div>
+        <div class="lab">${it.lab}${it.ans ? " · ✅ " + (ep.win || "영상 속 정답") : ""}</div><div class="q">실제 가격은?</div></div>
       <div class="row"><div class="name">${it.name}</div><div class="why">${it.why}</div>
         <span class="go">쿠팡에서 오늘 가격 확인하기 →</span></div>`;
     sec.appendChild(a);
