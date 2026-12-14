@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>휴캉스픽 — 릴스 속 숙소, 정답 확인</title>
+<title>휴캉스픽 — 릴스 속 숙소, 나한테 맞는 곳</title>
 <meta name="description" content="릴스 속 두 숙소, 실제로 더 싼 곳은? 숙소 이름과 예약 링크 모음.">
 <link rel="icon" href="favicon.png">
 <!-- 인스타(@pick_nstory) 전용 페이지 (2026-12-14 분리). 유튜브용은 상위 폴더 index.html — 서로 섞지 않는다.
@@ -50,7 +50,7 @@
   <header>
     <img src="logo.png" alt="휴캉스픽 로고">
     <h1>휴캉스픽</h1>
-    <span class="tag">광고 가격 말고, 실제로 내는 돈</span>
+    <span class="tag">릴스 속 두 숙소, 각자의 장점</span>
   </header>
   <div class="ad"><b>[광고]</b> 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
   <main id="list"></main>
@@ -62,17 +62,17 @@
   </footer>
 </div>
 <script>
-// 새 편은 맨 위에. 가격 숫자는 넣지 않는다. ans:true = 영상 속 정답(퀄리티 비교편은 win:"퀄리티 승자").
+// 새 편은 맨 위에. 가격 숫자는 넣지 않는다. 승자·정답 표시 없이 각자의 장점만 (12/15 장점 비교 원칙).
 const EPISODES = [
-  { id: "3", title: "3편 · 가평 풀빌라, 아이 둘 데려가면 얼마 더 낼까?", basis: "릴스 속 두 숙소 · 커플 vs 4인 가족 비교",
+  { id: "3", title: "3편 · 가평 풀빌라 두 곳, 둘이 가세요? 여럿이 가세요?", basis: "릴스 속 두 숙소 · 각자의 장점 비교",
     items: [
-      { lab: "B", ans: true, name: "더클리프 풀빌라", why: "처음부터 6인 기준 복층 · 4명이 가도 추가 요금 없음", url: "https://link.coupang.com/a/itOTmnp7XE", img: "img/cliff.jpg" },
-      { lab: "A", name: "감성216 스파 풀빌라", why: "스파 즐기는 연인이라면 · 아이는 1명당 추가 요금", url: "https://link.coupang.com/a/itOS7xsboy", img: "img/gam.jpg" },
+      { lab: "A", name: "감성216 스파 풀빌라", why: "둘이 감성 여행이라면 · 프라이빗 수영장 + 스파(추가 요금 없음) · 숲속 테라스 · 사계절 개별 바비큐장 · 계곡까지 걸어서 1~2분", url: "https://link.coupang.com/a/itOS7xsboy", img: "img/gam.jpg" },
+      { lab: "B", name: "더클리프 풀빌라", why: "여럿이 신나게라면 · 처음부터 6인 기준 독채 · 실내 수영장 · 객실마다 노래방 · 불멍 · 비 와도 즐길 거리", url: "https://link.coupang.com/a/itOTmnp7XE", img: "img/cliff.jpg" },
     ] },
-  { id: "2", title: "2편 · 가평 가성비 풀빌라, 수영장까지 쓰면 어디가 쌀까?", basis: "릴스 속 두 숙소 · 수영장 객실 + 필수 온수비 비교",
+  { id: "2", title: "2편 · 가평 풀빌라 두 곳, 누구랑 가느냐에 따라 갈려요", basis: "릴스 속 두 숙소 · 각자의 장점 비교",
     items: [
-      { lab: "B", ans: true, name: "프랜치캣 풀빌라", why: "미온수 수영장 객실(105호) · 작은 강아지 동반 가능 · 예약 땐 「수영장」 들어간 방인지 확인", url: "https://link.coupang.com/a/itGoXB9SHQ", img: "img/french.jpg" },
-      { lab: "A", name: "똥강아지 키즈 풀빌라", why: "아이랑 간다면 · 개별 수영장 객실(아기고래)", url: "https://link.coupang.com/a/itGpcGKCaW", img: "img/ddong2.jpg" },
+      { lab: "A", name: "똥강아지 키즈 풀빌라", why: "아이랑 간다면 · 객실 안 정글짐 · 잔디 놀이터(트램펄린·미끄럼틀) · 개별 바비큐", url: "https://link.coupang.com/a/itGpcGKCaW", img: "img/ddong2.jpg" },
+      { lab: "B", name: "프랜치캣 풀빌라", why: "반려견이랑, 또는 둘이라면 · 반려견 동반 가능 · 사계절 온수 수영장 · 2025년 6월 전 객실 리뉴얼 · 복층 스파룸", url: "https://link.coupang.com/a/itGoXB9SHQ", img: "img/french.jpg" },
     ] },
   { id: "1", title: "1편 · 가평 온수 풀빌라 두 곳, 나한테 맞는 곳은?", basis: "릴스 속 두 숙소 · 각자의 장점 비교",
     items: [
@@ -93,9 +93,9 @@ for (const ep of order) {
     const a = document.createElement("a");
     a.className = "card" + (it.ans ? " ans" : ""); a.href = it.url; a.target = "_blank"; a.rel = "sponsored noopener";
     a.innerHTML = `<div class="ph"><img src="${it.img}" alt="${it.name} 공식 사진" loading="lazy">
-        <div class="lab">${it.lab}${it.ans ? " · ✅ " + (ep.win || "영상 속 정답") : ""}</div><div class="q">실제 가격은?</div></div>
+        <div class="lab">${it.lab}${it.ans ? " · ✅ " + (ep.win || "영상 속 정답") : ""}</div><div class="q">이런 분께 추천</div></div>
       <div class="row"><div class="name">${it.name}</div><div class="why">${it.why}</div>
-        <span class="go">쿠팡에서 오늘 가격 확인하기 →</span></div>`;
+        <span class="go">쿠팡에서 객실·날짜 확인하기 →</span></div>`;
     sec.appendChild(a);
   }
   list.appendChild(sec);
