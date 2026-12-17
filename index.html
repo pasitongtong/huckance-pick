@@ -63,6 +63,18 @@
 <script>
 // 새 편은 맨 위에 추가 (최신 편이 먼저 보이게)
 const EPISODES = [
+  { id: "L10", title: "롱폼 · 크리스마스이브 풀빌라 9곳, 강화·여수·거제 온수까지 실제 가격 19만 원부터", basis: "강화·여수·거제 풀빌라 · 12/24(목) 1박 일반가 + 온수 요금 · 12/17 재조회 · 실제 가격 순 (세금·봉사료 포함)",
+    items: [
+      { name: "거제도 아르코풀빌라 A 베이스 302", why: "연인끼리 · 기준 2인·최대 4인 · 개별 수영장 · 객실 14만 + 미온수 5만(입실 시 결제) · 구조라항 차로 7분 · 쇼츠 속 B Sweet 302는 12/24 마감, 같은 값", price: "19만", url: "https://link.coupang.com/a/jtAZTfDeAC", img: "img/xmas_gj2_arco.jpg" },
+      { name: "거제 힐스토리 키즈 풀빌라 모던풀빌라 1호", why: "아이랑 · 기준 2인·최대 5인 · 사계절 개별 수영장(겨울 33~34도) · 대형 키즈 놀이시설 · 객실 19.9만 + 미온수 5만(현장 결제)", price: "24.9만", url: "https://link.coupang.com/a/jtA0wuFDLo", img: "img/xmas_gj2_hill.jpg" },
+      { name: "여수 벨르스파풀빌라 301호", why: "연인끼리 · 옥상 오션뷰 개별 수영장 · 복층 · 미온수 7만 포함 (12/24 마감, 12/16 조회 가격 · 다른 연말 날짜 확인)", price: "25.5만", url: "https://link.coupang.com/a/i78U2IyY6m", img: "img/xmas_ys_belle.jpg" },
+      { name: "여수 미아모르 풀빌라&리조트 B103호", why: "아이랑 · 깊이 60cm 개별 풀 34~36도 · 기준 3인·최대 5인 · 이순신광장 차로 12분 · 미온수 7만 포함(2일 전 예약)", price: "27.9만", url: "https://link.coupang.com/a/i78VHTeJm8", img: "img/xmas_ys_mia.jpg" },
+      { name: "강화도 스페인마을 쏠", why: "연인끼리 · 기준 2인·최대 4인 · 통창 오션뷰 실내 수영장 · 장화리 일몰 차로 11분 · 미온수 5만 포함(하루 전 예약)", price: "32만", url: "https://link.coupang.com/a/i2YXsDzREi", img: "img/xmas_gh2_spain.jpg" },
+      { name: "강화 동검도 베베풀빌라 딸기마카롱", why: "아이랑 · 키즈 놀이방·미끄럼틀 · 미온수 3만 포함 (12/24 마감, 12/16 조회 가격 · 같은 숙소 달빛봉봉·앤티크마망 39만부터)", price: "32만", url: "https://link.coupang.com/a/i2YYhLzeSG", img: "img/xmas_gh2_bebe.jpg" },
+      { name: "여수 디오아시스풀빌라 202호", why: "여럿이 · 통창 바다 전망 실내 수영장 · 기준 4인·최대 8인 · 온수 7만 포함 (12/24 풀빌라 객실 마감, 12/03 조회 가격 · 다른 연말 날짜 확인)", price: "36.5만", url: "https://link.coupang.com/a/i78Wm0wcyy", img: "img/xmas_ys_dio.jpg" },
+      { name: "석모도 더스톤빌리지풀빌라 201호", why: "여럿이 · 기준 4인·최대 8인(4명이면 1인 11.75만) · 통유리 실내 수영장·무료 스파·불멍 · 석모도미네랄온천 차로 13분 · 미온수 7만 포함", price: "47만", url: "https://link.coupang.com/a/i2YY6MO4pE", img: "img/xmas_gh2_stone.jpg" },
+      { name: "프래밀리 풀빌라 호텔 풀빌라 캐슬 바다전망", why: "여럿이 · 기준 6인·최대 10인(10명이면 1인 약 5만) · 전용 풀 온수 1회 무료 · 야외 욕조 온수 무료 · 구조라항 차로 3분", price: "50.05만", url: "https://link.coupang.com/a/jtA08Hzl12", img: "img/xmas_gj2_fram.jpg" },
+    ] },
   { title: "34편 · 크리스마스이브 인천 호캉스, 18만 원대부터", basis: "호텔 · 12/24(목) 1박 일반가 · 인원 추가 포함 · 12/17 재조회 (세금·봉사료 포함)",
     items: [
       { name: "영종도 인천 에어스카이 호텔 디럭스 트윈 바다전망", why: "연인끼리 · 기준·최대 2인 · 싱글 침대 2개(더블룸은 12/24 매진) · 구읍뱃터 선착장 걸어서 2분 · 근처 무료 공영주차장 · 12/20 무료취소", price: "18.9만", url: "https://link.coupang.com/a/jwriNMLWQ8", img: "img/xmas_ic_air.jpg" },
